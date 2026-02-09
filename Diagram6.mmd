@@ -1,0 +1,12 @@
+ sequenceDiagram
+    participant Browser
+    participant Server
+
+    Note over Browser: User writes a note and clicks "Save"
+
+    Browser->>Server: POST /exampleapp/new_note_spa
+    Note right of Browser: Sends note as JSON
+
+    Server-->>Browser: 201 Created (confirmation)
+
+    Note over Browser: JavaScript updates the notes list in the DOM
